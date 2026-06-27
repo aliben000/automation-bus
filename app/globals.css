@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: #0D0B06;
+    --foreground: #F5ECD7;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #0D0B06;
+    color: #F5ECD7;
+  }
+
+  ::selection {
+    background: rgba(201, 168, 76, 0.3);
+    color: #F5ECD7;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0D0B06;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2A2210;
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #C9A84C;
+  }
+}
+
+@layer components {
+  .gold-divider {
+    @apply flex items-center gap-4 my-8;
+  }
+  .gold-divider::before,
+  .gold-divider::after {
+    content: "";
+    @apply flex-1 h-px bg-border-gold;
+  }
+
+  .section-label {
+    @apply font-mono text-xs tracking-[0.25em] uppercase text-gold-muted;
+  }
+
+  .btn-gold {
+    @apply inline-flex items-center gap-2 bg-gold text-bg font-mono text-sm font-bold tracking-widest uppercase px-8 py-4 rounded-none transition-all duration-300 hover:bg-gold-light hover:shadow-gold hover:-translate-y-0.5 active:translate-y-0;
+  }
+
+  .btn-gold-outline {
+    @apply inline-flex items-center gap-2 border border-gold text-gold font-mono text-sm font-bold tracking-widest uppercase px-8 py-4 rounded-none transition-all duration-300 hover:bg-gold hover:text-bg hover:shadow-gold hover:-translate-y-0.5;
+  }
+
+  .card-dark {
+    @apply bg-bg-card border border-border-gold p-6 transition-all duration-300 hover:border-gold hover:shadow-gold-sm;
+  }
+
+  .gold-left-border {
+    @apply border-l-2 border-gold pl-4;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .glow-gold {
+    text-shadow: 0 0 20px rgba(201, 168, 76, 0.4);
+  }
+}
